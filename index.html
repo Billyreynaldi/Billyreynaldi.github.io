@@ -66,24 +66,17 @@
     .reel::after { content: "PLAY SHOWREEL ↗"; position: absolute; right: 20px; bottom: 20px; padding: 12px 15px; background: var(--paper); color: var(--ink); font: 10px var(--mono); letter-spacing: .08em; }
     .reel-note { color: var(--muted); font-size: 13px; line-height: 1.65; }
     .reel-note strong { display: block; margin-bottom: 12px; color: var(--ink); font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
-    .work-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(36px, 6vw, 82px) 22px; }
-    .project { display: block; min-width: 0; }
-    .project:nth-child(1), .project:nth-child(4), .project:nth-child(7) { grid-column: span 7; }
-    .project:nth-child(2), .project:nth-child(5), .project:nth-child(8) { grid-column: span 5; margin-top: 9vw; }
-    .project:nth-child(3), .project:nth-child(6) { grid-column: span 6; }
-    .project:nth-child(3) { margin-left: 8.33%; }
-    .project-visual { position: relative; overflow: hidden; background: var(--paper-deep); aspect-ratio: 1.36; }
-    .project:nth-child(2) .project-visual, .project:nth-child(5) .project-visual, .project:nth-child(8) .project-visual { aspect-ratio: .98; }
-    .project:nth-child(3) .project-visual, .project:nth-child(6) .project-visual { aspect-ratio: 1.18; }
-    .project-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-    .project-visual video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s; }
-    .project:hover .project-visual img { transform: scale(1.035); }
-    .project:hover .project-visual video { opacity: 1; }
-    .project-meta { display: flex; justify-content: space-between; align-items: start; gap: 16px; padding-top: 15px; border-top: 1px solid var(--line); margin-top: 14px; }
-    .project-title { margin: 0; font-size: clamp(17px, 2vw, 25px); font-weight: 600; letter-spacing: -.045em; }
-    .project-desc { margin: 7px 0 0; max-width: 420px; color: var(--muted); font-size: 13px; line-height: 1.55; }
-    .project-type { flex: 0 0 auto; color: var(--muted); text-align: right; }
-    .project-type span { display: block; color: var(--accent); margin-bottom: 4px; }
+    .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 24px; }
+    .project { position: relative; display: flex; flex-direction: column; min-width: 0; }
+    .thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 6px; background: var(--paper-deep); }
+    .thumb > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+    .project:hover .thumb > * { transform: scale(1.04); }
+    .thumb video { opacity: 1; }
+    .chip { position: absolute; z-index: 2; top: 16px; left: 16px; padding: 6px 10px; border-radius: 100px; background: var(--ink); color: var(--paper); }
+    .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--line); }
+    .meta h3 { margin: 0; font-size: clamp(19px, 1.5vw, 24px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+    .meta p { margin: 8px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .meta .mono { flex: 0 0 auto; color: var(--muted); white-space: nowrap; }
     .approach { display: grid; grid-template-columns: .75fr 1.25fr; gap: 8vw; }
     .approach-intro { max-width: 330px; color: var(--muted); font-size: 15px; line-height: 1.7; }
     .approach-intro .mono { display: block; margin-bottom: 24px; color: var(--accent); }
@@ -125,6 +118,8 @@
     .dialog-close { border: 1px solid rgba(255,255,255,.35); background: transparent; color: white; padding: 8px 12px; cursor: pointer; }
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
     .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 1100px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .work-grid { grid-template-columns: 1fr; gap: 40px; } }
     @media (max-width: 760px) {
       .topbar { padding-block: 16px; }
       .nav { gap: 15px; }
@@ -223,42 +218,37 @@
     </section>
 
     <section class="section shell" id="work">
-      <div class="section-head reveal">
-        <h2>Selected <em>work.</em></h2>
-        <span class="mono">02 / 05 — Portfolio · 08 projects</span>
-      </div>
+      <div class="section-head reveal"><h2>Selected<br><em>Work.</em></h2><span class="mono">(06)</span></div>
       <div class="work-grid">
-        <a class="project reveal" href="#" data-video="assets/rebrand.mp4" data-title="Lino & Sons — Rebrand">
-          <div class="project-visual"><img src="assets/rebrand-poster.jpg" alt="Lino & Sons rebrand campaign visual" loading="lazy"><video src="assets/rebrand.mp4" muted loop playsinline preload="none"></video></div>
-          <div class="project-meta"><div><h3 class="project-title">Lino &amp; Sons — Rebrand</h3><p class="project-desc">A new visual chapter for a diamond jewellery brand, shaped around its next decade.</p></div><div class="project-type mono"><span>01</span> Brand film</div></div>
-        </a>
-        <a class="project reveal" href="#" data-video="assets/spongebob.mp4" data-title="Geoff Max × SpongeBob">
-          <div class="project-visual"><img src="assets/spongebob.jpg" alt="Geoff Max SpongeBob collaboration" loading="lazy"><video src="assets/spongebob.mp4" muted loop playsinline preload="none"></video></div>
-          <div class="project-meta"><div><h3 class="project-title">Geoff Max × SpongeBob</h3><p class="project-desc">A playful collaboration launch built around a hand-made Bikini Bottom world.</p></div><div class="project-type mono"><span>02</span> Launch film</div></div>
-        </a>
-        <a class="project reveal" href="#" data-video="assets/ponds.mp4" data-title="Pond's Men — Sunscreen Gel">
-          <div class="project-visual"><img src="assets/ponds.jpg" alt="Pond's Men sunscreen gel product visual" loading="lazy"><video src="assets/ponds.mp4" muted loop playsinline preload="none"></video></div>
-          <div class="project-meta"><div><h3 class="project-title">Pond's Men — Sunscreen Gel</h3><p class="project-desc">Product storytelling with 3D packshots and kinetic typography.</p></div><div class="project-type mono"><span>03</span> Product motion</div></div>
-        </a>
-        <a class="project reveal" href="#" data-video="assets/cherish.mp4" data-title="Lino & Sons — Cherish">
-          <div class="project-visual"><img src="assets/cherish.jpg" alt="Lino & Sons Cherish gift collection" loading="lazy"><video src="assets/cherish.mp4" muted loop playsinline preload="none"></video></div>
-          <div class="project-meta"><div><h3 class="project-title">Lino &amp; Sons — Cherish</h3><p class="project-desc">A warm mother-and-daughter story for a jewellery gift collection.</p></div><div class="project-type mono"><span>04</span> Campaign film</div></div>
+        <a class="project reveal" href="#" data-video="assets/spongebob.mp4" data-title="Geoff Max × SpongeBob SquarePants">
+          <span class="chip mono">Launch Film</span>
+          <div class="thumb"><video src="assets/spongebob.mp4" poster="assets/spongebob.jpg" muted loop playsinline preload="none"></video></div>
+          <div class="meta"><div><h3>Geoff Max × SpongeBob SquarePants</h3><p>Launch concept and film for the collab sneaker line: a hand-built Bikini Bottom set, delivered on a tight schedule and limited budget.</p></div><span class="mono">2021</span></div>
         </a>
         <a class="project reveal" href="#" data-video="assets/alphabet.mp4" data-title="Lino & Sons — Alphabet">
-          <div class="project-visual"><img src="assets/alphabet.jpg" alt="Lino & Sons Alphabet collection campaign" loading="lazy"><video src="assets/alphabet.mp4" muted loop playsinline preload="none"></video></div>
-          <div class="project-meta"><div><h3 class="project-title">Lino &amp; Sons — Alphabet</h3><p class="project-desc">A pop-colour launch for an initial necklace collection, from set concept to edit.</p></div><div class="project-type mono"><span>05</span> Launch film</div></div>
+          <span class="chip mono">Launch Film</span>
+          <div class="thumb"><video src="assets/alphabet.mp4" poster="assets/alphabet.jpg" muted loop playsinline preload="none"></video></div>
+          <div class="meta"><div><h3>Lino &amp; Sons — Alphabet</h3><p>Playful pop launch for an initial-necklace collection, from pastel set to CCTV-style edits.</p></div><span class="mono">Lino &amp; Sons</span></div>
         </a>
-        <a class="project reveal" href="#" data-video="assets/timeless.mp4" data-title="Geoff Max — Timeless">
-          <div class="project-visual"><img src="assets/timeless.jpg" alt="Geoff Max Timeless checkerboard motion visual" loading="lazy"><video src="assets/timeless.mp4" muted loop playsinline preload="none"></video></div>
-          <div class="project-meta"><div><h3 class="project-title">Geoff Max — Timeless</h3><p class="project-desc">A collage-driven motion story built around the checkerboard pattern.</p></div><div class="project-type mono"><span>06</span> Motion design</div></div>
+        <a class="project reveal" href="#" data-video="assets/timeless.mp4" data-title="Geoff Max — Timeless & Meery Checkerboard">
+          <span class="chip mono">Motion / Edit</span>
+          <div class="thumb"><video src="assets/timeless.mp4" poster="assets/timeless.jpg" muted loop playsinline preload="none"></video></div>
+          <div class="meta"><div><h3>Geoff Max — Timeless &amp; Meery Checkerboard</h3><p>"They're literally everywhere." A collage-motion story on the checkerboard pattern, ending on the shoe.</p></div><span class="mono">2021</span></div>
         </a>
         <a class="project reveal" href="#" data-video="assets/amore.mp4" data-title="Lino & Sons — Amore">
-          <div class="project-visual"><img src="assets/amore.jpg" alt="Lino & Sons Amore jewellery campaign" loading="lazy"><video src="assets/amore.mp4" muted loop playsinline preload="none"></video></div>
-          <div class="project-meta"><div><h3 class="project-title">Lino &amp; Sons — Amore</h3><p class="project-desc">A soft, sunlit launch film for a butterfly and flower jewellery line.</p></div><div class="project-type mono"><span>07</span> Campaign film</div></div>
+          <span class="chip mono">Launch Film</span>
+          <div class="thumb"><video src="assets/amore.mp4" poster="assets/amore.jpg" muted loop playsinline preload="none"></video></div>
+          <div class="meta"><div><h3>Lino &amp; Sons — Amore</h3><p>Soft, sunlit launch film for a butterfly and flower jewelry line.</p></div><span class="mono">Lino &amp; Sons</span></div>
         </a>
-        <a class="project reveal" href="#" data-video="assets/feeds.mp4" data-title="Lino & Sons — Social Content">
-          <div class="project-visual"><img src="assets/feeds-poster.jpg" alt="Lino & Sons social content visual" loading="lazy"><video src="assets/feeds.mp4" muted loop playsinline preload="none"></video></div>
-          <div class="project-meta"><div><h3 class="project-title">Lino &amp; Sons — Social Content</h3><p class="project-desc">A selection of visual content developed for the brand's digital channels.</p></div><div class="project-type mono"><span>08</span> Content direction</div></div>
+        <a class="project reveal" href="#" data-video="assets/ponds.mp4" data-title="Pond's Men — Sunscreen Gel">
+          <span class="chip mono">Product Motion</span>
+          <div class="thumb"><video src="assets/ponds.mp4" poster="assets/ponds.jpg" muted loop playsinline preload="none"></video></div>
+          <div class="meta"><div><h3>Pond's Men — Sunscreen Gel</h3><p>Product launch video for the brand's first male sunscreen gel: 3D packshots and kinetic type.</p></div><span class="mono">Pond's Men</span></div>
+        </a>
+        <a class="project reveal" href="#" data-video="assets/cherish.mp4" data-title="Lino & Sons — Cherish Gift Series">
+          <span class="chip mono">Brand Film</span>
+          <div class="thumb"><video src="assets/cherish.mp4" poster="assets/cherish.jpg" muted loop playsinline preload="none"></video></div>
+          <div class="meta"><div><h3>Lino &amp; Sons — Cherish Gift Series</h3><p>A mother-and-daughter story film for the gift collection.</p></div><span class="mono">Lino &amp; Sons</span></div>
         </a>
       </div>
     </section>
@@ -367,7 +357,7 @@
         }
       });
     }, { threshold: 0.45 });
-    document.querySelectorAll('.project-visual video').forEach(video => previewObserver.observe(video));
+    document.querySelectorAll('.thumb video').forEach(video => previewObserver.observe(video));
 
     const dialog = document.getElementById('videoDialog');
     const dialogVideo = document.getElementById('dialogVideo');
